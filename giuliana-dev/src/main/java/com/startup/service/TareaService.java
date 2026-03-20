@@ -28,4 +28,14 @@ public class TareaService {
         }
         repository.deleteById(tareas.get(indice).getId());
     }
+
+    public Tarea completarTarea(int indice) {
+        List<Tarea> tareas = repository.findAll();
+        if (indice < 0 || indice >= tareas.size()) {
+            throw new IndexOutOfBoundsException("Índice inválido: " + indice);
+        }
+        Tarea tarea = tareas.get(indice);
+        tarea.setCompletada(true);
+        return tarea;
+    }
 }
